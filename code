@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landing Page Task 1 - Responsive Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f5f8fa;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    header {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(44, 62, 80,.06);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo img {
+      height: 40px;
+    }
+    nav ul.main-nav {
+      display: flex;
+      list-style: none;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    nav ul.main-nav > li { position: relative; }
+    nav ul.main-nav > li > a {
+      color: #007bff;
+      text-decoration: none;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      transition: background .2s;
+    }
+    nav ul.main-nav > li > a:hover, .dropdown:hover > a {
+      background: #e9f5ff;
+    }
+    /* Dropdown styles */
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: 100%;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,.08);
+      border-radius: 6px;
+      min-width: 160px;
+      z-index: 10;
+    }
+    .dropdown-content li { list-style: none; }
+    .dropdown-content a {
+      color: #007bff;
+      text-decoration: none;
+      padding: 0.75rem 1rem;
+      display: block;
+      transition: background .2s;
+      border-radius: 6px;
+    }
+    .dropdown-content a:hover {
+      background: #f0f4f8;
+    }
+    .dropdown:hover .dropdown-content, .dropdown:focus-within .dropdown-content {
+      display: block;
+    }
+
+    /* Hamburger menu: hidden by default */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+    }
+    .hamburger span {
+      background: #007bff;
+      height: 3px;
+      margin: 5px 0;
+      border-radius: 2px;
+      width: 100%;
+      display: block;
+      transition: .3s;
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      background: linear-gradient(rgba(0,123,255,0.7),rgba(0,123,255,0.5)), 
+        url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80') center/cover;
+      color: #fff;
+      padding: 90px 0 70px 0;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 28px;
+    }
+    .cta-btn {
+      background: #43d6b6;
+      color: #fff;
+      border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.2s;
+      box-shadow: 0 2px 5px rgba(44,62,80,.12);
+    }
+    .cta-btn:hover {
+      background: #2fa491;
+    }
+
+    /* --- Features --- */
+    .features {
+      padding: 50px 0 30px 0;
+      text-align: center;
+    }
+    .features h2 {
+      font-size: 2rem;
+      color: #007bff;
+      margin-bottom: 2rem;
+      letter-spacing: .5px;
+    }
+    .features-list {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .feature {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 3px 12px rgba(44,62,80,.06);
+      padding: 30px 20px;
+      width: 280px;
+      margin: 0.5rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: box-shadow .2s;
+    }
+    .feature:hover {
+      box-shadow: 0 6px 24px rgba(44,62,80,.13);
+    }
+    .feature img {
+      width: 80px;
+      margin-bottom: 20px;
+    }
+    .feature h3 {
+      color: #43d6b6;
+      margin-bottom: 10px;
+    }
+    .feature p {
+      color: #555;
+      font-size: 0.97rem;
+    }
+
+    /* --- Footer --- */
+    footer {
+      background: #0b223c;
+      color: #cad7e6;
+      padding: 22px 0;
+      margin-top: 40px;
+    }
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      font-size: 1rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 0.8rem;
+      list-style: none;
+    }
+    .footer-links a {
+      color: #43d6b6;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 900px) {
+      .features-list { flex-direction: column; align-items: center; }
+      .feature { width: 90%; }
+    }
+    @media (max-width: 700px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+      .logo { margin-bottom: 10px; }
+      .hero h1 { font-size: 2rem; }
+      .main-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+        width: 100%;
+        display: none;
+        background: #fff;
+        padding: 10px 0 10px 0;
+      }
+      .main-nav.show { display: flex; }
+      .dropdown-content {
+        position: static;
+        box-shadow: none;
+        min-width: 100%;
+      }
+      .hamburger { display: flex; margin-left: auto; }
+    }
+    @media (max-width: 500px) {
+      .features { padding: 1rem 0; }
+      .feature { padding: 16px 5px; }
+      .footer-content { font-size: .97rem; }
+      .hero { padding: 54px 0 35px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-container">
+      <div class="mainflow">
+        <img src="https://dummyimage.com/120x40/007bff/fff&text=LOGO" alt="Website Logo">
+      </div>
+      <nav>
+        <div class="hamburger" id="hamburger" aria-label="Toggle navigation" tabindex="0">
+          <span></span><span></span><span></span>
+        </div>
+        <ul class="main-nav" id="mainNav">
+          <li><a href="#">Home</a></li>
+          <li class="dropdown">
+            <a href="#" tabindex="0">Features</a>
+            <ul class="dropdown-content">
+              <li><a href="#">Key Feature 1</a></li>
+              <li><a href="#">Key Feature 2</a></li>
+              <li><a href="#">Key Feature 3</a></li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="#" tabindex="0">Services</a>
+            <ul class="dropdown-content">
+              <li><a href="#">Service 1</a></li>
+              <li><a href="#">Service 2</a></li>
+              <li><a href="#">Service 3</a></li>
+            </ul>
+          </li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>Welcome to Your Product</h1>
+      <p>Experience the next level of performance, design, and usability.</p>
+      <a href="#" class="cta-btn">Get Started</a>
+    </div>
+  </section>
+  <!-- Features Section -->
+  <section class="features container">
+    <h2>Key Features</h2>
+    <div class="features-list">
+      <div class="feature">
+        <img src="https://dummyimage.com/80x80/6c63ff/fff&text=1" alt="Feature 1">
+        <h3>Feature One</h3>
+        <p>Brief description of the first key feature.</p>
+      </div>
+      <div class="feature">
+        <img src="https://dummyimage.com/80x80/ff6584/fff&text=2" alt="Feature 2">
+        <h3>Feature Two</h3>
+        <p>Brief description of the second key feature.</p>
+      </div>
+      <div class="feature">
+        <img src="https://dummyimage.com/80x80/43d6b6/fff&text=3" alt="Feature 3">
+        <h3>Feature Three</h3>
+        <p>Brief description of the third key feature.</p>
+      </div>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <p>&copy; 2025 Your Company. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li> | </li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script>
+    // Mobile hamburger navigation toggle JS
+    const hamburger = document.getElementById('hamburger');
+    const mainNav = document.getElementById('mainNav');
+    hamburger.addEventListener('click', () => {
+      mainNav.classList.toggle('show');
+    });
+    // Accessibility: close nav on blur OR handle Enter key on hamburger
+    hamburger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        mainNav.classList.toggle('show');
+      }
+    });
+  </script>
+</body>
+</html>
